@@ -1,0 +1,137 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "KossiNet10/1.0.0": {
+        "dependencies": {
+          "System.Security.Permissions": "10.0.0",
+          "KossiDataCollection": "1.0.0.6",
+          "Newtonsoft.Json": "13.0.0.0",
+          "Opc.Ua.Client": "1.4.365.0",
+          "Opc.Ua.Configuration": "1.4.365.0",
+          "Opc.Ua.Core": "1.4.365.0"
+        },
+        "runtime": {
+          "KossiNet10.dll": {}
+        }
+      },
+      "System.Security.Permissions/10.0.0": {
+        "dependencies": {
+          "System.Windows.Extensions": "10.0.0"
+        },
+        "runtime": {
+          "lib/net10.0/System.Security.Permissions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "System.Windows.Extensions/10.0.0": {
+        "runtime": {
+          "lib/net10.0/System.Windows.Extensions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net10.0/System.Windows.Extensions.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "KossiDataCollection/1.0.0.6": {
+        "runtime": {
+          "KossiDataCollection.dll": {
+            "assemblyVersion": "1.0.0.6",
+            "fileVersion": "1.0.0.6"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.0.0": {
+        "runtime": {
+          "Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.3.27908"
+          }
+        }
+      },
+      "Opc.Ua.Client/1.4.365.0": {
+        "runtime": {
+          "Opc.Ua.Client.dll": {
+            "assemblyVersion": "1.4.365.0",
+            "fileVersion": "1.4.365.2"
+          }
+        }
+      },
+      "Opc.Ua.Configuration/1.4.365.0": {
+        "runtime": {
+          "Opc.Ua.Configuration.dll": {
+            "assemblyVersion": "1.4.365.0",
+            "fileVersion": "1.4.365.2"
+          }
+        }
+      },
+      "Opc.Ua.Core/1.4.365.0": {
+        "runtime": {
+          "Opc.Ua.Core.dll": {
+            "assemblyVersion": "1.4.365.0",
+            "fileVersion": "1.4.365.2"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "KossiNet10/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Security.Permissions/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-phfAYbiBkzdAF9ps7rJ8PQ3h52uY4xOnBs6Wern+ljdz3Fq3YIUezZDQIXl6+p8sbotkzltvESq+7PglxlEyuw==",
+      "path": "system.security.permissions/10.0.0",
+      "hashPath": "system.security.permissions.10.0.0.nupkg.sha512"
+    },
+    "System.Windows.Extensions/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-W2xPfgCUO83kPEtfkSsXpHT9KX4YiajDgtuJhjfOY18u58vMGyoBG44QIQCs2nTugmzsm506S/ur29k1WpE9+w==",
+      "path": "system.windows.extensions/10.0.0",
+      "hashPath": "system.windows.extensions.10.0.0.nupkg.sha512"
+    },
+    "KossiDataCollection/1.0.0.6": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Newtonsoft.Json/13.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Opc.Ua.Client/1.4.365.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Opc.Ua.Configuration/1.4.365.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Opc.Ua.Core/1.4.365.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

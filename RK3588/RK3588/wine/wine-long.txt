@@ -1,0 +1,112 @@
+/usr/lib/wine/wine64
+/usr/bin/box64
+[BOX64] Box64 with Dynarec v0.3.4 nogit built on Apr 24 2025 09:54:47
+[BOX64] Box64 with Dynarec v0.3.4 nogit built on Apr 24 2025 09:54:47
+[BOX64] Dynarec for ARM64, with extension: ASIMD AES CRC32 PMULL ATOMICS SHA1 SHA2 FLAGM FLAGM2 FRINT RNDR
+[BOX64] Running on Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz with 16 cores, pagesize: 4096
+[BOX64] Will use hardware counter measured at 62.5 MHz emulating 2.0 GHz
+[BOX64] Wine64 detected, WINEPRELOADRESERVE=""
+[BOX64] Didn't detect 48bits of address space, considering it's 39bits
+[BOX64] Warning, program break not found
+[BOX64] WINE prereserve of 0x10000:0x8000 done
+[BOX64] WINE prereserve of 0x110000:0x30000000 done
+[BOX64] WINE prereserve of 0x7f000000:0x3000000 done
+[BOX64] Counted 13 Env var
+[BOX64] Library search path: 
+[BOX64] Binary search path: ./:bin/:/usr/local/sbin/:/usr/local/bin/:/usr/sbin/:/usr/bin/:/sbin/:/bin/
+[BOX64] Looking for /usr/lib/wine/wine64
+[BOX64] BOX64ENV: Variables overridden via env and/or RC file:
+	BOX64_LOG=1
+	BOX64_MAXCPU=64
+	BOX64_NOBANNER=0
+[BOX64] argv[1]="--version"
+[BOX64] Rename process to "wine64"
+[BOX64] Using native(wrapped) libdl.so.2
+[BOX64] Using native(wrapped) libc.so.6
+[BOX64] Using native(wrapped) ld-linux-x86-64.so.2
+[BOX64] Using native(wrapped) libpthread.so.0
+[BOX64] Using native(wrapped) libutil.so.1
+[BOX64] Using native(wrapped) libresolv.so.2
+[BOX64] Using native(wrapped) librt.so.1
+[BOX64] Using native(wrapped) libbsd.so.0
+[BOX64] Using emulated /usr/lib/wine/../x86_64-linux-gnu/wine/x86_64-unix/ntdll.so
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libunwind.so.8
+[[31mBOX64[0m] Error initializing native liblzma.so.5 (last dlerror is liblzma.so.5: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/liblzma.so.5
+wine-10.0 (Debian 10.0~repack-6)
+wine: created the configuration directory '/tmp/u/p'
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+[BOX64] Box64 with Dynarec v0.3.4 nogit built on Apr 24 2025 09:54:47
+[BOX64] Dynarec for ARM64, with extension: ASIMD AES CRC32 PMULL ATOMICS SHA1 SHA2 FLAGM FLAGM2 FRINT RNDR
+[BOX64] Running on Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz with 16 cores, pagesize: 4096
+[BOX64] Will use hardware counter measured at 62.5 MHz emulating 2.0 GHz
+[BOX64] Wine64 detected, WINEPRELOADRESERVE="0-0"
+[BOX64] Didn't detect 48bits of address space, considering it's 39bits
+[BOX64] Warning, program break not found
+[BOX64] WINE prereserve of 0x10000:0x8000 done
+[BOX64] WINE prereserve of 0x110000:0x30000000 done
+[BOX64] WINE prereserve of 0x7f000000:0x3000000 done
+[BOX64] Detected running wine with "dotnet.exe"
+[BOX64] Counted 16 Env var
+[BOX64] Library search path: 
+[BOX64] Binary search path: ./:bin/:/usr/local/sbin/:/usr/local/bin/:/usr/sbin/:/usr/bin/:/sbin/:/bin/
+[BOX64] Looking for /usr/lib/wine/wine64
+[BOX64] BOX64ENV: Variables overridden via env and/or RC file:
+	BOX64_LOG=1
+	BOX64_MAXCPU=64
+	BOX64_NOBANNER=0
+[BOX64] argv[1]="Z:\runtime\dotnet.exe"
+[BOX64] argv[2]="Z:\app\KossiNet10.dll"
+[BOX64] Rename process to "wine64"
+[BOX64] Using native(wrapped) libdl.so.2
+[BOX64] Using native(wrapped) libc.so.6
+[BOX64] Using native(wrapped) ld-linux-x86-64.so.2
+[BOX64] Using native(wrapped) libpthread.so.0
+[BOX64] Using native(wrapped) libutil.so.1
+[BOX64] Using native(wrapped) libresolv.so.2
+[BOX64] Using native(wrapped) librt.so.1
+[BOX64] Using native(wrapped) libbsd.so.0
+[BOX64] Using emulated /usr/lib/wine/../x86_64-linux-gnu/wine/x86_64-unix/ntdll.so
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libunwind.so.8
+[[31mBOX64[0m] Error initializing native liblzma.so.5 (last dlerror is liblzma.so.5: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/liblzma.so.5
+[BOX64] posix_spawn(0x550137082c, "/usr/lib/wine/wineserver", (nil), (nil), 0x5501370830["/usr/lib/wine/wineserver", "", ...], 0x5501370c38), IsX64=0, IsX86=0 IsScript=0 envp is context->envv
+[BOX64] Using emulated /usr/lib/x86_64-linux-gnu/wine/x86_64-unix/win32u.so
+[BOX64] Using native(wrapped) libm.so.6
+[[31mBOX64[0m] Error initializing native libfreetype.so.6 (last dlerror is libfreetype.so: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libfreetype.so.6
+[BOX64] Using native(wrapped) libz.so.1
+[[31mBOX64[0m] Error initializing native libbz2.so.1 (last dlerror is libbz2.so.1: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libbz2.so.1.0
+[[31mBOX64[0m] Error initializing native libpng16.so.16 (last dlerror is libpng16.so: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libpng16.so.16
+[[31mBOX64[0m] Error initializing native libbrotlidec.so.1 (last dlerror is libbrotlidec.so.1: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libbrotlidec.so.1
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libbrotlicommon.so.1
+[[31mBOX64[0m] Error initializing native libfontconfig.so.1 (last dlerror is libfontconfig.so: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libfontconfig.so.1
+[[31mBOX64[0m] Error initializing native libexpat.so.1 (last dlerror is libexpat.so: cannot open shared object file: No such file or directory)
+[BOX64] Using emulated /lib/x86_64-linux-gnu/libexpat.so.1
+.NET 10.0.16 win-x64
+BEGIN JSON
+Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed
+PASS JSON
+BEGIN LOAD
+KossiDataCollection, Version=1.0.0.6, Culture=neutral, PublicKeyToken=null
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Opc.Ua.Core, Version=1.4.365.0, Culture=neutral, PublicKeyToken=bfa7a73c5cf4b6e8
+Opc.Ua.Client, Version=1.4.365.0, Culture=neutral, PublicKeyToken=bfa7a73c5cf4b6e8
+System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+PASS LOAD
+BEGIN DATA
+offline Int32 42
+PASS DATA
+BEGIN CLIENT
+PASS CLIENT
+box exit 0

@@ -1,0 +1,36 @@
+name: rk-kossi
+x-base: &base
+  platform: linux/arm64
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "no"
+  pids_limit: 256
+  logging:
+    options: {max-size: "5m", max-file: "2"}
+services:
+  demo:
+    <<: *base
+    build: ./ua
+    image: rk-kossi-reader:1
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+  reader:
+    <<: *base
+    profiles: [field]
+    image: rk-kossi-reader:1
+    pull_policy: never
+    command: ["reader.py","/config/plc.json"]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ./config:/config:ro
+      - ./certs:/certs:ro
+  probe:
+    <<: *base
+    profiles: [legacy]
+    image: rk-kossi-probe:1
+    build: ./wine
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:exec,size=2g"]

@@ -1,0 +1,10 @@
+{"received": "2026-12-16T06:30:35.918540+00:00", "sample": 1, "tag": "demo", "node": "ns=2;s=DemoForce", "status": "Good", "code": "0x0", "good": true, "value": 12.5, "source": "2026-12-16 06:30:35.854261+00:00", "server": "2026-12-16 06:30:35.854298+00:00"}
+{"received": "2026-12-16T06:30:35.923668+00:00", "sample": 1, "tag": "clock", "node": "i=2258", "status": "Good", "code": "0x0", "good": true, "value": "2026-12-16 06:30:35.857751+00:00", "source": "2026-12-16 06:30:35.857819+00:00", "server": "2026-12-16 06:30:35.857982+00:00"}
+{"received": "2026-12-16T06:30:36.430044+00:00", "sample": 2, "tag": "demo", "node": "ns=2;s=DemoForce", "status": "Good", "code": "0x0", "good": true, "value": 12.5, "source": "2026-12-16 06:30:35.854261+00:00", "server": "2026-12-16 06:30:35.854298+00:00"}
+{"received": "2026-12-16T06:30:36.430468+00:00", "sample": 2, "tag": "clock", "node": "i=2258", "status": "Good", "code": "0x0", "good": true, "value": "2026-12-16 06:30:35.857751+00:00", "source": "2026-12-16 06:30:35.857819+00:00", "server": "2026-12-16 06:30:35.857982+00:00"}
+{"received": "2026-12-16T06:30:36.935996+00:00", "sample": 3, "tag": "demo", "node": "ns=2;s=DemoForce", "status": "Good", "code": "0x0", "good": true, "value": 12.5, "source": "2026-12-16 06:30:35.854261+00:00", "server": "2026-12-16 06:30:35.854298+00:00"}
+{"received": "2026-12-16T06:30:36.936393+00:00", "sample": 3, "tag": "clock", "node": "i=2258", "status": "Good", "code": "0x0", "good": true, "value": "2026-12-16 06:30:36.859859+00:00", "source": "2026-12-16 06:30:36.859972+00:00", "server": "2026-12-16 06:30:36.860157+00:00"}
+{"received": "2026-12-16T06:30:36.945508+00:00", "total": 6, "failed": 0}
+{"received": "2026-12-16T06:30:36.965433+00:00", "sample": 1, "tag": "invalid", "node": "ns=2;s=missing", "status": "BadNodeIdUnknown", "code": "0x80340000", "good": false, "value": null, "source": null, "server": null}
+{"received": "2026-12-16T06:30:36.969239+00:00", "total": 1, "failed": 1}
+PASS demo: 6 valid reads and 1 expected bad node

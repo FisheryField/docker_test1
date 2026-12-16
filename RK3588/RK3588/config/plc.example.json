@@ -1,0 +1,9 @@
+{
+  "endpoint": "opc.tcp://plc.invalid:4840/",
+  "security": "Basic256Sha256",
+  "application_uri": "urn:rk3588:readonly",
+  "user": "",
+  "samples": 10,
+  "interval_ms": 1000,
+  "nodes": {"ServerTime": "i=2258"}
+}
