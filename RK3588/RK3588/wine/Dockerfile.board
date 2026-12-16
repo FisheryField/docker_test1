@@ -1,0 +1,25 @@
+# 单架构(arm64)适配版：内核无 binfmt_misc，无法跑原版的 amd64 prep 阶段。
+# 修正：qemu-user 不伪造 /proc/self/exe 导致 wine 找不到内置 DLL 目录(kernel32 c0000135)，
+# 且 wineserver 脚本原生 exec x86_64 ELF 会 ENOEXEC —— 构建阶段改用 box64
+# （与运行时 run.sh 同机制），并把 wineserver 包装为 box64 调用。
+FROM debian:trixie-slim
+RUN dpkg --add-architecture amd64 && apt-get update && \
+    apt-get install -y --no-install-recommends \
+        box64 wine64:amd64 \
+        libx11-6 liblzma5 libbsd0 libfontconfig1 libfreetype6 libunwind8 libexpat1 libstdc++6 && \
+    rm -rf /var/lib/apt/lists/*
+ENV HOME=/tmp WINEPREFIX=/tmp/p WINEDEBUG=-all \
+    WINELOADERNOEXEC=1 WINEPRELOADRESERVE=0-0 WINELOADER=/usr/lib/wine/wine64 \
+    BOX64_LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:/usr/lib/wine
+RUN printf '#!/bin/sh\nexec box64 /usr/lib/wine/wineserver64 "$@"\n' > /usr/lib/wine/wineserver && \
+    chmod +x /usr/lib/wine/wineserver && \
+    BOX64_DYNAREC=0 WINEDEBUG=+timestamp,+tid,+seh box64 /usr/lib/wine/wine64 wineboot -i && \
+    /usr/lib/wine/wineserver -w && \
+    test -f /tmp/p/drive_c/windows/system32/kernel32.dll && \
+    tar -C /tmp -cf /prefix.tar p && rm -rf /tmp/p
+COPY runtime/ /runtime/
+COPY app/ /app/
+COPY run.sh /run.sh
+WORKDIR /app
+USER 10001:10001
+ENTRYPOINT ["/bin/sh","/run.sh"]

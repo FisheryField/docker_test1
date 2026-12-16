@@ -78,7 +78,7 @@ docker load -i probe-arm64.tar.gz
 docker compose --profile legacy run --rm -T probe
 ```
 
-第一阶段用 x64 Wine 预初始化 Windows 目录，第二阶段 ARM64 安装 Box64，复制 Wine 及依赖。启动时将前缀解包到临时目录。预期 PASS JSON、LOAD、DATA、CLIENT 且退出 0。超时 124、缺少 wineserver、kernel32、地址空间或指令错误均按未通过处理。原先模拟时 x64 可辅助启动子进程，纯 ARM64 上的 Wine 子进程与库仍需验证。本版未完成该多架构构建或板端验收。不要把 x64 辅助环境的成功等同于独立运行成功。此服务失败不阻塞 reader。
+第一阶段用 x64 Wine 预初始化 Windows 目录，第二阶段 ARM64 安装 Box64，复制 Wine 及依赖。启动时将前缀解包到临时目录。预期 PASS JSON、LOAD、DATA、CLIENT 且退出 0。超时 124、缺少 wineserver、kernel32、地址空间或指令错误均按未通过处理。原先模拟时 x64 可辅助启动子进程，纯 ARM64 上的 Wine 子进程与库需单独验证。板端验收已完成：RK3588 真机四阶段 PASS（见 MIGRATION-REPORT.md）。板上构建使用 wine/Dockerfile.board（单架构适配，含 wineserver 的 box64 包装修复，compose 已默认指向它）；本节的原版 Dockerfile 仅供支持双架构 BuildKit 的构建机使用。不要把 x64 辅助环境的成功等同于独立运行成功。此服务失败不阻塞 reader。
 
 ## 6. 排错与退出
 

@@ -30,7 +30,9 @@ services:
     <<: *base
     profiles: [legacy]
     image: rk-kossi-probe:1
-    build: ./wine
+    build:
+      context: ./wine
+      dockerfile: Dockerfile.board
     network_mode: none
     read_only: true
     tmpfs: ["/tmp:exec,size=2g"]
