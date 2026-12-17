@@ -65,6 +65,30 @@ echo $?
 
 验收时核对 tag、node、value、status、code、source、server、received。时间字段缺失应记录，不能用接收时间代替源时间。质量为 Good 也要核对单位、符号、量程、倍率、变化方向和数据新鲜度。时间戳不一定随恒值变化；结合现场已知变化进行判断。由设备负责人给出偏差容限。未转换原数据，复杂类型可能输出字符串。不得以本测试替代实时闭环或联锁。
 
+### 4.1 常驻采集（readerd）
+
+批处理 `reader` 保留原语义用于验收；长期采集用同镜像的常驻服务：
+
+```bash
+mkdir -p results      # 属主需匹配容器 user（readerd 以 1000:1000 运行，便于宿主直接读写）
+docker compose --profile field up -d readerd
+docker compose --profile field ps        # STATUS 列 healthy / unhealthy 即健康状态
+docker compose --profile field logs -f readerd
+```
+
+与批处理的差异：
+
+- 断线、超时、PLC 重启不再退出：按 5s→120s 指数退避重连，连接成功即复位；`session_timeout` 默认 300000ms（配置键 `session_timeout_ms`），进程被异常杀掉时死会话 5 分钟内被 PLC 回收，避免快速重启循环占满 PLC 会话名额。
+- 采集间隔按目标时刻对齐，不再叠加单轮读取耗时（消除"读完再睡"的累积漂移）。
+- 每轮成功写 `/tmp/last_success`；healthcheck 以"5 分钟内是否有更新"判定 healthy/unhealthy。若 `interval_ms` 配置超过 300000，需同步放宽 compose 里 `find -mmin` 的值。
+- 结果按天写入 `results/<UTC日期>.jsonl`，默认保留 7 天（配置键 `retention_days`），宿主 `results/` 持久化；Docker 日志本身已有 5MB×2 轮转。
+- NaN/Inf 转 `null` 并计为坏质量（`good=false`），批处理与常驻均不再因此中断；节点按 `read_group_size`（默认 20，范围 1..64）分组读取，规避 PLC 单次读取上限 BadTooManyOperations。
+- SIGTERM/SIGINT 优雅关闭会话（`stop_grace_period: 30s`）；`restart: unless-stopped` 仅兜底进程级崩溃，网络类异常由应用内退避处理。
+- 启动前置条件：系统时钟已 NTP 同步（`field.sh` 已加年份检查；readerd 由宿主拉起时同样需保证，否则加密连接证书校验失败）。
+- 上述配置键均为 `config/plc.json` 可选项，缺省即为文中默认值；批处理模式行为除 NaN/分组读两点修复外与原版一致。
+
+72 小时浸泡测试（拔网线、重启 PLC、重启板子、证书临期）尚未执行，需接真实 PLC 后进行。
+
 ## 5. 原 DLL 独立兼容测试
 
 可选。wine/app 为已经发布的 Windows 测试工程，wine/runtime 为从本机 SDK 复制的 Windows 运行时。wine/Program.cs 和 wine/wine-long.txt 分别为测试源码及上轮混合模拟记录。建议在支持多架构 BuildKit 的独立构建机生成镜像。构建器必须能执行 linux/amd64 和 linux/arm64 两种 RUN，单架构设备缺少模拟支持会报 exec format error。需要 Debian 软件源和基础镜像。该步骤无需接触现场 PLC。
