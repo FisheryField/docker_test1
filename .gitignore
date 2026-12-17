@@ -2,3 +2,4 @@
 ZJGateway/ZJGateway/
 # OCI 镜像 blob 目录（与 rk-reader-arm64.tar.gz 重复，SHA256SUMS 只覆盖 tar.gz）
 rk-reader-arm64/
+__pycache__/
